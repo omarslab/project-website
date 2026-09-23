@@ -503,6 +503,10 @@ img {
 .project-title:hover {
   color: var(--first-color);
 }
+/* Projects that should NOT change color on hover */
+.project-title.no-hover-purple:hover {
+  color: inherit;
+}
 
 /* Image Gallery Modal */
 .gallery-modal {
