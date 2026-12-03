@@ -508,6 +508,10 @@ img {
   color: inherit;
 }
 
+.project-title.no-hover-purple {
+  cursor: default;
+}
+
 /* Image Gallery Modal */
 .gallery-modal {
   display: none;
