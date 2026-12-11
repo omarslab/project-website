@@ -148,6 +148,60 @@
                 </div>
             </li>
             <li class="project-item">
+                <img class="project-thumb" src="../assets/img/lcr_cover.webp" alt="DACO-U27 LCR meter measuring a resistor"
+                    data-project="lcr-meter" data-caption="Measuring a resistor with the probes" data-gallery-group="lcr-meter">
+                <div class="project-info">
+                    <h3 class="project-title" data-project="lcr-meter">
+                        <a href="https://www.youtube.com/shorts/U8ecLHg-I3s" target="_blank" rel="noopener noreferrer">Mini LCR Meter</a>
+                        <a href="https://www.youtube.com/shorts/U8ecLHg-I3s" target="_blank" rel="noopener noreferrer" class="project-github-link"
+                            title="Watch on YouTube"><i class='bx bxl-youtube'></i></a>
+                    </h3>
+                    <p class="project-desc">For our Junior Design class, my team and I built a mini LCR meter (named DACO-U27 after our first initials), a handheld LCR
+                        meter that measures resistance, capacitance, and inductance and shows the reading on a round
+                        touch display. We wanted it to feel like a classic DMM but with a modern interface, so it has an
+                        Auto mode that picks R, L, or C based on the phase angle and a ZERO button that cancels out
+                        probe resistance.
+                        <br>
+                        <br> Under the hood, a PIC24 steps through a sine lookup table to drive a PWM pin, and an op amp
+                        reconstruction filter smooths it into a 1 kHz sine that drives the component under test. Voltage
+                        and current are sensed through high and low gain amplifiers and sampled by the 10 bit ADC every
+                        40 µs. The firmware then I/Q demodulates both signals to get the complex impedance Z = R + jX
+                        and calculates L or C from the reactance. If the high gain channel clips, it automatically falls
+                        back to the low gain channel so the readings don't get distorted. In testing it landed within
+                        about 1–4% across resistors from 10 Ω to 12 kΩ, capacitors around 22 nF to 1 µF, and inductors
+                        from 1 mH to 100 mH.
+                        <br>
+                        <br> We designed the board in Altium around the PIC24, TLV9062 op amps for the bias, sensing,
+                        and reconstruction filter stages, a 3.3 V regulator with a LiPo battery path, and headers for
+                        MPLAB Snap programming and the display. The firmware handles the PWM excitation, ADC timing, I/Q
+                        demodulation, auto ranging between gain channels, and a touch UI that updates the reading and
+                        phase angle in real time.
+                        <br>
+                        <br> For the enclosure, we modeled it in PTC Creo around dimensions pulled from our Altium files
+                        and measured with calipers, then 3D printed it in PLA with heat set brass inserts for the
+                        screws, a pocketed lid that clamps the display in place, and chamfered wells over the probe
+                        jacks so the design prints without supports.
+                        <br>
+                        <br> Click the youtube link (in the title) above to see the demo.
+                    </p>
+                    <div class="project-sub-images">
+                        <img class="project-thumb project-sub-thumb" src="../assets/img/lcr_schematic.webp"
+                            alt="Altium schematic of the LCR meter" data-caption="Full schematic drawn in Altium"
+                            data-gallery-group="lcr-meter">
+                        <img class="project-thumb project-sub-thumb" src="../assets/img/lcr_pcb.webp"
+                            alt="Assembled PCB with the main blocks labeled"
+                            data-caption="Assembled board with the main circuit blocks labeled" data-gallery-group="lcr-meter">
+                        <img class="project-thumb project-sub-thumb" src="../assets/img/lcr_enclosure.webp"
+                            alt="3D printed enclosure opened up"
+                            data-caption="Inside the PLA enclosure with the board, battery and display"
+                            data-gallery-group="lcr-meter">
+                        <img class="project-thumb project-sub-thumb" src="../assets/img/lcr_screen.webp"
+                            alt="Touch display showing a reading" data-caption="Touch UI showing the reading, units and phase angle"
+                            data-gallery-group="lcr-meter">
+                    </div>
+                </div>
+            </li>
+            <li class="project-item">
                 <img class="project-thumb" src="../assets/img/f1_cover.webp" alt="Edge lit F1 lamp glowing purple"
                     data-project="autonomous-rc-car" data-caption="Finished lamp lit up on my desk"
                     data-gallery-group="f1-lamp">
